@@ -1,0 +1,58 @@
+{
+  "customers": [
+    {
+      "id": "c1",
+      "name": "示例客户甲"
+    },
+    {
+      "id": "c2",
+      "name": "示例客户乙"
+    },
+    {
+      "id": "c3",
+      "name": "示例客户丙"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "i1",
+      "customer_id": "c1",
+      "due_date": "2026-12-01",
+      "balance_cents": 120050,
+      "disputed": 0,
+      "version": 1
+    },
+    {
+      "id": "i2",
+      "customer_id": "c1",
+      "due_date": "2026-12-05",
+      "balance_cents": 99999,
+      "disputed": 1,
+      "version": 1
+    },
+    {
+      "id": "i3",
+      "customer_id": "c2",
+      "due_date": "2026-12-20",
+      "balance_cents": 50000,
+      "disputed": 0,
+      "version": 1
+    },
+    {
+      "id": "i4",
+      "customer_id": "c2",
+      "due_date": "2026-12-02",
+      "balance_cents": 0,
+      "disputed": 0,
+      "version": 1
+    },
+    {
+      "id": "i5",
+      "customer_id": "c3",
+      "due_date": "2026-11-01",
+      "balance_cents": 20000,
+      "disputed": 0,
+      "version": 1
+    }
+  ]
+}

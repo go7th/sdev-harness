@@ -1,0 +1,506 @@
+[
+  {
+    "id": "eligibility",
+    "name": "判断催款资格",
+    "version": 1,
+    "node_id": "tool-analysis",
+    "module_ids": [
+      "billing",
+      "disputes",
+      "customers"
+    ],
+    "purpose": "判断催款资格",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "customer_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "date",
+        "customer_ids"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "customers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "customer_id",
+              "invoice_ids",
+              "amount_cents",
+              "invoice_versions"
+            ],
+            "properties": {
+              "customer_id": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "invoice_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "maxItems": 1000
+              },
+              "amount_cents": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "invoice_versions": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "maxItems": 1000
+        },
+        "date": {
+          "type": "string"
+        },
+        "excluded_disputes": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "customers",
+        "date",
+        "excluded_disputes"
+      ]
+    },
+    "preconditions": [
+      "输入有效",
+      "当前业务规则重检通过"
+    ],
+    "postconditions": [
+      "输出符合契约且业务一致"
+    ],
+    "permissions": [
+      "business.read"
+    ],
+    "side_effects": [],
+    "idempotency": "task_id + step key + input digest; draft additionally unique(task,customer)",
+    "retry": 1,
+    "timeout_seconds": 5.0,
+    "concurrency": "SQLite immediate transaction + invoice versions",
+    "errors": [
+      "validation",
+      "permission",
+      "conflict",
+      "timeout",
+      "business invariant"
+    ],
+    "compensation": null,
+    "irreversible": false,
+    "implementation": "demo.eligibility.v1",
+    "environments": [
+      "local-demo",
+      "sandbox",
+      "test-local"
+    ],
+    "available": true,
+    "archived": false
+  },
+  {
+    "id": "create-draft",
+    "name": "创建催款草稿",
+    "version": 1,
+    "node_id": "tool-actions",
+    "module_ids": [
+      "drafts"
+    ],
+    "purpose": "创建催款草稿",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "customer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "customer_id",
+            "invoice_ids",
+            "amount_cents",
+            "invoice_versions"
+          ],
+          "properties": {
+            "customer_id": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "invoice_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "maxItems": 1000
+            },
+            "amount_cents": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "invoice_versions": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "date",
+        "customer"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "draft_id",
+        "customer_id",
+        "amount_cents",
+        "status"
+      ],
+      "properties": {
+        "draft_id": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "customer_id": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "amount_cents": {
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "retracted"
+          ]
+        }
+      }
+    },
+    "preconditions": [
+      "输入有效",
+      "当前业务规则重检通过"
+    ],
+    "postconditions": [
+      "输出符合契约且业务一致"
+    ],
+    "permissions": [
+      "business.read",
+      "draft.create"
+    ],
+    "side_effects": [
+      "local draft creation"
+    ],
+    "idempotency": "task_id + step key + input digest; draft additionally unique(task,customer)",
+    "retry": 1,
+    "timeout_seconds": 5.0,
+    "concurrency": "SQLite immediate transaction + invoice versions",
+    "errors": [
+      "validation",
+      "permission",
+      "conflict",
+      "timeout",
+      "business invariant"
+    ],
+    "compensation": "retract-draft",
+    "irreversible": false,
+    "implementation": "demo.create_draft.v1",
+    "environments": [
+      "local-demo",
+      "sandbox",
+      "test-local"
+    ],
+    "available": true,
+    "archived": false
+  },
+  {
+    "id": "verify-drafts",
+    "name": "验证催款草稿",
+    "version": 1,
+    "node_id": "tool-analysis",
+    "module_ids": [
+      "billing",
+      "drafts"
+    ],
+    "purpose": "验证催款草稿",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "customer_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 1000
+        },
+        "drafts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "draft_id",
+              "customer_id",
+              "amount_cents",
+              "status"
+            ],
+            "properties": {
+              "draft_id": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "customer_id": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "amount_cents": {
+                "type": "integer"
+              },
+              "status": {
+                "enum": [
+                  "draft",
+                  "retracted"
+                ]
+              }
+            }
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "date",
+        "customer_ids",
+        "drafts"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "draft_count": {
+          "type": "integer"
+        },
+        "amount_cents": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "valid",
+        "draft_count",
+        "amount_cents"
+      ]
+    },
+    "preconditions": [
+      "输入有效",
+      "当前业务规则重检通过"
+    ],
+    "postconditions": [
+      "输出符合契约且业务一致"
+    ],
+    "permissions": [
+      "business.read"
+    ],
+    "side_effects": [],
+    "idempotency": "task_id + step key + input digest; draft additionally unique(task,customer)",
+    "retry": 1,
+    "timeout_seconds": 5.0,
+    "concurrency": "SQLite immediate transaction + invoice versions",
+    "errors": [
+      "validation",
+      "permission",
+      "conflict",
+      "timeout",
+      "business invariant"
+    ],
+    "compensation": null,
+    "irreversible": false,
+    "implementation": "demo.verify.v1",
+    "environments": [
+      "local-demo",
+      "sandbox",
+      "test-local"
+    ],
+    "available": true,
+    "archived": false
+  },
+  {
+    "id": "retract-draft",
+    "name": "撤销本任务草稿",
+    "version": 1,
+    "node_id": "tool-actions",
+    "module_ids": [
+      "drafts"
+    ],
+    "purpose": "撤销本任务草稿",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "draft_id": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "draft_id"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "draft_id": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "enum": [
+            "retracted"
+          ]
+        }
+      },
+      "required": [
+        "draft_id",
+        "status"
+      ]
+    },
+    "preconditions": [
+      "输入有效",
+      "当前业务规则重检通过"
+    ],
+    "postconditions": [
+      "输出符合契约且业务一致"
+    ],
+    "permissions": [
+      "draft.retract"
+    ],
+    "side_effects": [
+      "local draft retraction"
+    ],
+    "idempotency": "task_id + step key + input digest; draft additionally unique(task,customer)",
+    "retry": 1,
+    "timeout_seconds": 5.0,
+    "concurrency": "SQLite immediate transaction + invoice versions",
+    "errors": [
+      "validation",
+      "permission",
+      "conflict",
+      "timeout",
+      "business invariant"
+    ],
+    "compensation": null,
+    "irreversible": false,
+    "implementation": "demo.retract.v1",
+    "environments": [
+      "local-demo",
+      "sandbox",
+      "test-local"
+    ],
+    "available": true,
+    "archived": false
+  },
+  {
+    "id": "send-message",
+    "name": "发送已确认草稿（未接入）",
+    "version": 1,
+    "node_id": "tool-actions",
+    "module_ids": [
+      "messaging"
+    ],
+    "purpose": "发送已确认草稿（未接入）",
+    "input_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "draft_id": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "draft_id"
+      ]
+    },
+    "output_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "message_id": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "message_id"
+      ]
+    },
+    "preconditions": [
+      "输入有效",
+      "当前业务规则重检通过"
+    ],
+    "postconditions": [
+      "输出符合契约且业务一致"
+    ],
+    "permissions": [
+      "message.send"
+    ],
+    "side_effects": [
+      "external message delivery"
+    ],
+    "idempotency": "task_id + step key + input digest; draft additionally unique(task,customer)",
+    "retry": 1,
+    "timeout_seconds": 5.0,
+    "concurrency": "SQLite immediate transaction + invoice versions",
+    "errors": [
+      "validation",
+      "permission",
+      "conflict",
+      "timeout",
+      "business invariant"
+    ],
+    "compensation": null,
+    "irreversible": true,
+    "implementation": "external.send.v1",
+    "environments": [],
+    "available": false,
+    "archived": false
+  }
+]

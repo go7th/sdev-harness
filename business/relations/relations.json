@@ -1,0 +1,34 @@
+[
+  {
+    "id": "billing-customers",
+    "source": "billing",
+    "target": "customers",
+    "kind": "data",
+    "description": "账单归属客户",
+    "version": 1
+  },
+  {
+    "id": "billing-disputes",
+    "source": "billing",
+    "target": "disputes",
+    "kind": "depends",
+    "description": "催款资格必须检查争议",
+    "version": 1
+  },
+  {
+    "id": "billing-drafts",
+    "source": "billing",
+    "target": "drafts",
+    "kind": "calls",
+    "description": "通过资格判断后生成草稿",
+    "version": 1
+  },
+  {
+    "id": "drafts-customers",
+    "source": "drafts",
+    "target": "customers",
+    "kind": "data",
+    "description": "草稿按客户聚合",
+    "version": 1
+  }
+]

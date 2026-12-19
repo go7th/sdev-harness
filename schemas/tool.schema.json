@@ -1,0 +1,167 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "node_id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+      "title": "Node Id",
+      "type": "string"
+    },
+    "module_ids": {
+      "items": {
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+        "type": "string"
+      },
+      "title": "Module Ids",
+      "type": "array"
+    },
+    "purpose": {
+      "title": "Purpose",
+      "type": "string"
+    },
+    "input_schema": {
+      "additionalProperties": true,
+      "title": "Input Schema",
+      "type": "object"
+    },
+    "output_schema": {
+      "additionalProperties": true,
+      "title": "Output Schema",
+      "type": "object"
+    },
+    "preconditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Preconditions",
+      "type": "array"
+    },
+    "postconditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Postconditions",
+      "type": "array"
+    },
+    "permissions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Permissions",
+      "type": "array"
+    },
+    "side_effects": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Side Effects",
+      "type": "array"
+    },
+    "idempotency": {
+      "title": "Idempotency",
+      "type": "string"
+    },
+    "retry": {
+      "default": 0,
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Retry",
+      "type": "integer"
+    },
+    "timeout_seconds": {
+      "default": 5,
+      "exclusiveMinimum": 0,
+      "maximum": 30,
+      "title": "Timeout Seconds",
+      "type": "number"
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "string"
+    },
+    "errors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+    },
+    "compensation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Compensation"
+    },
+    "irreversible": {
+      "default": false,
+      "title": "Irreversible",
+      "type": "boolean"
+    },
+    "implementation": {
+      "title": "Implementation",
+      "type": "string"
+    },
+    "environments": {
+      "items": {
+        "enum": [
+          "local-demo",
+          "sandbox",
+          "test-local"
+        ],
+        "type": "string"
+      },
+      "title": "Environments",
+      "type": "array"
+    },
+    "available": {
+      "default": true,
+      "title": "Available",
+      "type": "boolean"
+    },
+    "archived": {
+      "default": false,
+      "title": "Archived",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "node_id",
+    "module_ids",
+    "purpose",
+    "input_schema",
+    "output_schema",
+    "preconditions",
+    "postconditions",
+    "permissions",
+    "side_effects",
+    "idempotency",
+    "concurrency",
+    "errors",
+    "implementation",
+    "environments"
+  ],
+  "title": "Tool",
+  "type": "object"
+}

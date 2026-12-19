@@ -1,0 +1,183 @@
+{
+  "$defs": {
+    "Documentation": {
+      "additionalProperties": false,
+      "properties": {
+        "responsibility": {
+          "default": "",
+          "title": "Responsibility",
+          "type": "string"
+        },
+        "boundary": {
+          "default": "",
+          "title": "Boundary",
+          "type": "string"
+        },
+        "children_summary": {
+          "default": "",
+          "title": "Children Summary",
+          "type": "string"
+        },
+        "expand_when": {
+          "default": "",
+          "title": "Expand When",
+          "type": "string"
+        },
+        "purpose": {
+          "default": "",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "terms": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Terms",
+          "type": "object"
+        },
+        "inputs": {
+          "additionalProperties": true,
+          "title": "Inputs",
+          "type": "object"
+        },
+        "outputs": {
+          "additionalProperties": true,
+          "title": "Outputs",
+          "type": "object"
+        },
+        "preconditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Preconditions",
+          "type": "array"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "invariants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Invariants",
+          "type": "array"
+        },
+        "transitions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Transitions",
+          "type": "array"
+        },
+        "process": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Process",
+          "type": "array"
+        },
+        "technical": {
+          "default": "",
+          "title": "Technical",
+          "type": "string"
+        },
+        "implementation_ref": {
+          "default": "",
+          "title": "Implementation Ref",
+          "type": "string"
+        },
+        "implementation_version": {
+          "default": "1",
+          "title": "Implementation Version",
+          "type": "string"
+        },
+        "documented_implementation_version": {
+          "default": "1",
+          "title": "Documented Implementation Version",
+          "type": "string"
+        },
+        "examples": {
+          "additionalProperties": true,
+          "title": "Examples",
+          "type": "object"
+        }
+      },
+      "title": "Documentation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "kind": {
+      "default": "input",
+      "enum": [
+        "input",
+        "output"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Id"
+    },
+    "summary": {
+      "default": "",
+      "maxLength": 4000,
+      "title": "Summary",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 50,
+      "title": "Tags",
+      "type": "array"
+    },
+    "archived": {
+      "default": false,
+      "title": "Archived",
+      "type": "boolean"
+    },
+    "documentation": {
+      "$ref": "#/$defs/Documentation"
+    }
+  },
+  "required": [
+    "id",
+    "name"
+  ],
+  "title": "Node",
+  "type": "object"
+}

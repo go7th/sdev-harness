@@ -1,0 +1,64 @@
+{
+  "environment": {
+    "python": "3.12.13",
+    "sqlite": "3.51.0"
+  },
+  "method": "wall-clock warm local SQLite, 60 runs; not an optimality claim",
+  "sample": {
+    "nodes": 10,
+    "id_lookup": {
+      "runs": 60,
+      "median_ms": 0.111,
+      "p95_ms": 0.193
+    },
+    "subtree_page": {
+      "runs": 60,
+      "median_ms": 0.117,
+      "p95_ms": 0.147
+    },
+    "adjacency": {
+      "runs": 60,
+      "median_ms": 0.082,
+      "p95_ms": 0.092
+    }
+  },
+  "synthetic": {
+    "nodes": 10010,
+    "import_seconds": 0.294,
+    "id_lookup": {
+      "runs": 60,
+      "median_ms": 0.115,
+      "p95_ms": 0.138
+    },
+    "subtree_first_page": {
+      "runs": 60,
+      "median_ms": 0.652,
+      "p95_ms": 0.891
+    },
+    "direct_children": {
+      "runs": 60,
+      "median_ms": 0.198,
+      "p95_ms": 0.316
+    },
+    "tag_page": {
+      "runs": 60,
+      "median_ms": 0.664,
+      "p95_ms": 0.85
+    }
+  },
+  "query_plans": {
+    "prefix": [
+      "SEARCH nodes USING INDEX idx_nodes_path (path>? AND path<?)"
+    ],
+    "parent": [
+      "SEARCH nodes USING COVERING INDEX idx_nodes_parent (parent_id=? AND kind=?)"
+    ],
+    "adjacency": [
+      "MULTI-INDEX OR",
+      "INDEX 1",
+      "SEARCH relations USING INDEX idx_rel_source (source=?)",
+      "INDEX 2",
+      "SEARCH relations USING INDEX idx_rel_target (target=?)"
+    ]
+  }
+}

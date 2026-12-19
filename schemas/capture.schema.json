@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "applicability": {
+      "title": "Applicability",
+      "type": "string"
+    },
+    "parameterized": {
+      "items": {
+        "enum": [
+          "date",
+          "customer_ids"
+        ],
+        "type": "string"
+      },
+      "title": "Parameterized",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "applicability",
+    "parameterized",
+    "limitations"
+  ],
+  "title": "Capture",
+  "type": "object"
+}

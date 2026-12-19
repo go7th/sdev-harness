@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "sdev-harness": {
+      "command": "/absolute/path/sdev-harness/.venv/bin/sdh",
+      "args": ["--db", "/absolute/path/sdev-harness/runtime/harness.sqlite3", "mcp"],
+      "env": {"SDH_MODEL_MODE": "demo"}
+    }
+  }
+}

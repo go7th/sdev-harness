@@ -1,0 +1,108 @@
+{
+  "applicability": "仅本地催款领域，日期合法；账单 <=1000；每次重检资格；无发送能力",
+  "assertions": [
+    {
+      "op": "eq",
+      "path": "$steps.verify.valid",
+      "value": true
+    }
+  ],
+  "id": "collection-drafts",
+  "module_ids": [
+    "finance",
+    "billing",
+    "customers",
+    "disputes",
+    "drafts"
+  ],
+  "name": "按日期生成非争议逾期催款草稿",
+  "permissions": [
+    "business.read",
+    "draft.create",
+    "draft.retract"
+  ],
+  "rules": {
+    "billing": 1,
+    "customers": 1,
+    "disputes": 1,
+    "drafts": 1,
+    "finance": 1
+  },
+  "status": "candidate",
+  "steps": [
+    {
+      "approval": false,
+      "assertions": [],
+      "compensation": null,
+      "compensation_version": null,
+      "depends_on": [],
+      "foreach": null,
+      "id": "eligible",
+      "inputs": {
+        "customer_ids": "$params.customer_ids",
+        "date": "$params.date"
+      },
+      "max_items": 100,
+      "page_size": 25,
+      "retries": 0,
+      "timeout_seconds": 5.0,
+      "tool_id": "eligibility",
+      "tool_version": 1,
+      "when": null
+    },
+    {
+      "approval": false,
+      "assertions": [],
+      "compensation": "retract-draft",
+      "compensation_version": 1,
+      "depends_on": [
+        "eligible"
+      ],
+      "foreach": "$steps.eligible.customers",
+      "id": "drafts",
+      "inputs": {
+        "customer": "$item",
+        "date": "$params.date"
+      },
+      "max_items": 1000,
+      "page_size": 25,
+      "retries": 0,
+      "timeout_seconds": 5.0,
+      "tool_id": "create-draft",
+      "tool_version": 1,
+      "when": null
+    },
+    {
+      "approval": false,
+      "assertions": [
+        {
+          "op": "eq",
+          "path": "$result.valid",
+          "value": true
+        }
+      ],
+      "compensation": null,
+      "compensation_version": null,
+      "depends_on": [
+        "eligible",
+        "drafts"
+      ],
+      "foreach": null,
+      "id": "verify",
+      "inputs": {
+        "customer_ids": "$params.customer_ids",
+        "date": "$params.date",
+        "drafts": "$steps.drafts"
+      },
+      "max_items": 100,
+      "page_size": 25,
+      "retries": 0,
+      "timeout_seconds": 5.0,
+      "tool_id": "verify-drafts",
+      "tool_version": 1,
+      "when": null
+    }
+  ],
+  "verified_scope": [],
+  "version": 1
+}

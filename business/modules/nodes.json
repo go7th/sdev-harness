@@ -1,0 +1,570 @@
+[
+  {
+    "id": "project",
+    "kind": "input",
+    "name": "本地经营项目",
+    "parent_id": null,
+    "summary": "催款业务边界与跨模块规则",
+    "version": 1,
+    "tags": [
+      "demo",
+      "input"
+    ],
+    "archived": false,
+    "documentation": {
+      "responsibility": "催款业务边界与跨模块规则",
+      "boundary": "本模块通过稳定 ID 与其他模块关联",
+      "children_summary": "按需展开直接子节点",
+      "expand_when": "当前摘要不足以解释规则或定位工具",
+      "purpose": "催款业务边界与跨模块规则",
+      "terms": {
+        "逾期": "到期日早于判断日且余额大于零",
+        "争议": "账单待人工核对，禁止自动催款"
+      },
+      "inputs": {
+        "date": "ISO 日期",
+        "customer_ids": "客户范围，空表示本地全部"
+      },
+      "outputs": {
+        "result": "规则判断或工具结果"
+      },
+      "preconditions": [
+        "使用本地演示数据",
+        "日期有效，金额以整数分表示"
+      ],
+      "rules": [],
+      "invariants": [
+        "业务规则由原子工具重检"
+      ],
+      "transitions": [
+        "待判断 → 可催款/争议排除 → 草稿"
+      ],
+      "process": [
+        "读取摘要",
+        "展开规则及关联模块",
+        "原子工具执行并验证"
+      ],
+      "technical": "通过受控 demo 适配器访问 SQLite；不提供任意 SQL。",
+      "implementation_ref": "demo.v1",
+      "implementation_version": "1",
+      "documented_implementation_version": "1",
+      "examples": {
+        "normal": "2026-12-20 判断到期日 2026-12-01 的未结账单",
+        "boundary": "到期日等于判断日不逾期",
+        "exception": "争议账单排除"
+      }
+    }
+  },
+  {
+    "id": "finance",
+    "kind": "input",
+    "name": "财务域",
+    "parent_id": "project",
+    "summary": "账单、逾期判断与催款编排",
+    "version": 1,
+    "tags": [
+      "demo",
+      "input"
+    ],
+    "archived": false,
+    "documentation": {
+      "responsibility": "账单、逾期判断与催款编排",
+      "boundary": "本模块通过稳定 ID 与其他模块关联",
+      "children_summary": "按需展开直接子节点",
+      "expand_when": "当前摘要不足以解释规则或定位工具",
+      "purpose": "账单、逾期判断与催款编排",
+      "terms": {
+        "逾期": "到期日早于判断日且余额大于零",
+        "争议": "账单待人工核对，禁止自动催款"
+      },
+      "inputs": {
+        "date": "ISO 日期",
+        "customer_ids": "客户范围，空表示本地全部"
+      },
+      "outputs": {
+        "result": "规则判断或工具结果"
+      },
+      "preconditions": [
+        "使用本地演示数据",
+        "日期有效，金额以整数分表示"
+      ],
+      "rules": [],
+      "invariants": [
+        "业务规则由原子工具重检"
+      ],
+      "transitions": [
+        "待判断 → 可催款/争议排除 → 草稿"
+      ],
+      "process": [
+        "读取摘要",
+        "展开规则及关联模块",
+        "原子工具执行并验证"
+      ],
+      "technical": "通过受控 demo 适配器访问 SQLite；不提供任意 SQL。",
+      "implementation_ref": "demo.v1",
+      "implementation_version": "1",
+      "documented_implementation_version": "1",
+      "examples": {
+        "normal": "2026-12-20 判断到期日 2026-12-01 的未结账单",
+        "boundary": "到期日等于判断日不逾期",
+        "exception": "争议账单排除"
+      }
+    }
+  },
+  {
+    "id": "customers",
+    "kind": "input",
+    "name": "客户",
+    "parent_id": "project",
+    "summary": "客户范围和客户标识",
+    "version": 1,
+    "tags": [
+      "demo",
+      "input"
+    ],
+    "archived": false,
+    "documentation": {
+      "responsibility": "客户范围和客户标识",
+      "boundary": "本模块通过稳定 ID 与其他模块关联",
+      "children_summary": "按需展开直接子节点",
+      "expand_when": "当前摘要不足以解释规则或定位工具",
+      "purpose": "客户范围和客户标识",
+      "terms": {
+        "逾期": "到期日早于判断日且余额大于零",
+        "争议": "账单待人工核对，禁止自动催款"
+      },
+      "inputs": {
+        "date": "ISO 日期",
+        "customer_ids": "客户范围，空表示本地全部"
+      },
+      "outputs": {
+        "result": "规则判断或工具结果"
+      },
+      "preconditions": [
+        "使用本地演示数据",
+        "日期有效，金额以整数分表示"
+      ],
+      "rules": [],
+      "invariants": [
+        "业务规则由原子工具重检"
+      ],
+      "transitions": [
+        "待判断 → 可催款/争议排除 → 草稿"
+      ],
+      "process": [
+        "读取摘要",
+        "展开规则及关联模块",
+        "原子工具执行并验证"
+      ],
+      "technical": "通过受控 demo 适配器访问 SQLite；不提供任意 SQL。",
+      "implementation_ref": "demo.v1",
+      "implementation_version": "1",
+      "documented_implementation_version": "1",
+      "examples": {
+        "normal": "2026-12-20 判断到期日 2026-12-01 的未结账单",
+        "boundary": "到期日等于判断日不逾期",
+        "exception": "争议账单排除"
+      }
+    }
+  },
+  {
+    "id": "billing",
+    "kind": "input",
+    "name": "账单",
+    "parent_id": "finance",
+    "summary": "未清偿余额与到期日规则",
+    "version": 1,
+    "tags": [
+      "demo",
+      "input"
+    ],
+    "archived": false,
+    "documentation": {
+      "responsibility": "未清偿余额与到期日规则",
+      "boundary": "本模块通过稳定 ID 与其他模块关联",
+      "children_summary": "按需展开直接子节点",
+      "expand_when": "当前摘要不足以解释规则或定位工具",
+      "purpose": "未清偿余额与到期日规则",
+      "terms": {
+        "逾期": "到期日早于判断日且余额大于零",
+        "争议": "账单待人工核对，禁止自动催款"
+      },
+      "inputs": {
+        "date": "ISO 日期",
+        "customer_ids": "客户范围，空表示本地全部"
+      },
+      "outputs": {
+        "result": "规则判断或工具结果"
+      },
+      "preconditions": [
+        "使用本地演示数据",
+        "日期有效，金额以整数分表示"
+      ],
+      "rules": [
+        "到期日 < 判断日期",
+        "余额（整数分） > 0"
+      ],
+      "invariants": [
+        "业务规则由原子工具重检"
+      ],
+      "transitions": [
+        "待判断 → 可催款/争议排除 → 草稿"
+      ],
+      "process": [
+        "读取摘要",
+        "展开规则及关联模块",
+        "原子工具执行并验证"
+      ],
+      "technical": "通过受控 demo 适配器访问 SQLite；不提供任意 SQL。",
+      "implementation_ref": "demo.v1",
+      "implementation_version": "1",
+      "documented_implementation_version": "1",
+      "examples": {
+        "normal": "2026-12-20 判断到期日 2026-12-01 的未结账单",
+        "boundary": "到期日等于判断日不逾期",
+        "exception": "争议账单排除"
+      }
+    }
+  },
+  {
+    "id": "disputes",
+    "kind": "input",
+    "name": "争议处理",
+    "parent_id": "project",
+    "summary": "争议账单排除自动催款",
+    "version": 1,
+    "tags": [
+      "demo",
+      "input"
+    ],
+    "archived": false,
+    "documentation": {
+      "responsibility": "争议账单排除自动催款",
+      "boundary": "本模块通过稳定 ID 与其他模块关联",
+      "children_summary": "按需展开直接子节点",
+      "expand_when": "当前摘要不足以解释规则或定位工具",
+      "purpose": "争议账单排除自动催款",
+      "terms": {
+        "逾期": "到期日早于判断日且余额大于零",
+        "争议": "账单待人工核对，禁止自动催款"
+      },
+      "inputs": {
+        "date": "ISO 日期",
+        "customer_ids": "客户范围，空表示本地全部"
+      },
+      "outputs": {
+        "result": "规则判断或工具结果"
+      },
+      "preconditions": [
+        "使用本地演示数据",
+        "日期有效，金额以整数分表示"
+      ],
+      "rules": [
+        "争议中的账单不得进入自动催款"
+      ],
+      "invariants": [
+        "业务规则由原子工具重检"
+      ],
+      "transitions": [
+        "待判断 → 可催款/争议排除 → 草稿"
+      ],
+      "process": [
+        "读取摘要",
+        "展开规则及关联模块",
+        "原子工具执行并验证"
+      ],
+      "technical": "通过受控 demo 适配器访问 SQLite；不提供任意 SQL。",
+      "implementation_ref": "demo.v1",
+      "implementation_version": "1",
+      "documented_implementation_version": "1",
+      "examples": {
+        "normal": "2026-12-20 判断到期日 2026-12-01 的未结账单",
+        "boundary": "到期日等于判断日不逾期",
+        "exception": "争议账单排除"
+      }
+    }
+  },
+  {
+    "id": "messaging",
+    "kind": "input",
+    "name": "消息域",
+    "parent_id": "project",
+    "summary": "草稿与发送相互独立",
+    "version": 1,
+    "tags": [
+      "demo",
+      "input"
+    ],
+    "archived": false,
+    "documentation": {
+      "responsibility": "草稿与发送相互独立",
+      "boundary": "本模块通过稳定 ID 与其他模块关联",
+      "children_summary": "按需展开直接子节点",
+      "expand_when": "当前摘要不足以解释规则或定位工具",
+      "purpose": "草稿与发送相互独立",
+      "terms": {
+        "逾期": "到期日早于判断日且余额大于零",
+        "争议": "账单待人工核对，禁止自动催款"
+      },
+      "inputs": {
+        "date": "ISO 日期",
+        "customer_ids": "客户范围，空表示本地全部"
+      },
+      "outputs": {
+        "result": "规则判断或工具结果"
+      },
+      "preconditions": [
+        "使用本地演示数据",
+        "日期有效，金额以整数分表示"
+      ],
+      "rules": [],
+      "invariants": [
+        "业务规则由原子工具重检"
+      ],
+      "transitions": [
+        "待判断 → 可催款/争议排除 → 草稿"
+      ],
+      "process": [
+        "读取摘要",
+        "展开规则及关联模块",
+        "原子工具执行并验证"
+      ],
+      "technical": "通过受控 demo 适配器访问 SQLite；不提供任意 SQL。",
+      "implementation_ref": "demo.v1",
+      "implementation_version": "1",
+      "documented_implementation_version": "1",
+      "examples": {
+        "normal": "2026-12-20 判断到期日 2026-12-01 的未结账单",
+        "boundary": "到期日等于判断日不逾期",
+        "exception": "争议账单排除"
+      }
+    }
+  },
+  {
+    "id": "drafts",
+    "kind": "input",
+    "name": "消息草稿",
+    "parent_id": "messaging",
+    "summary": "每任务每客户只生成一份草稿",
+    "version": 1,
+    "tags": [
+      "demo",
+      "input"
+    ],
+    "archived": false,
+    "documentation": {
+      "responsibility": "每任务每客户只生成一份草稿",
+      "boundary": "本模块通过稳定 ID 与其他模块关联",
+      "children_summary": "按需展开直接子节点",
+      "expand_when": "当前摘要不足以解释规则或定位工具",
+      "purpose": "每任务每客户只生成一份草稿",
+      "terms": {
+        "逾期": "到期日早于判断日且余额大于零",
+        "争议": "账单待人工核对，禁止自动催款"
+      },
+      "inputs": {
+        "date": "ISO 日期",
+        "customer_ids": "客户范围，空表示本地全部"
+      },
+      "outputs": {
+        "result": "规则判断或工具结果"
+      },
+      "preconditions": [
+        "使用本地演示数据",
+        "日期有效，金额以整数分表示"
+      ],
+      "rules": [
+        "相同任务重试不得重复创建",
+        "创建草稿不等于发送消息"
+      ],
+      "invariants": [
+        "业务规则由原子工具重检"
+      ],
+      "transitions": [
+        "待判断 → 可催款/争议排除 → 草稿"
+      ],
+      "process": [
+        "读取摘要",
+        "展开规则及关联模块",
+        "原子工具执行并验证"
+      ],
+      "technical": "通过受控 demo 适配器访问 SQLite；不提供任意 SQL。",
+      "implementation_ref": "demo.v1",
+      "implementation_version": "1",
+      "documented_implementation_version": "1",
+      "examples": {
+        "normal": "2026-12-20 判断到期日 2026-12-01 的未结账单",
+        "boundary": "到期日等于判断日不逾期",
+        "exception": "争议账单排除"
+      }
+    }
+  },
+  {
+    "id": "tools-root",
+    "kind": "output",
+    "name": "工具目录",
+    "parent_id": null,
+    "summary": "独立组织工具分类，通过 ID 关联业务",
+    "version": 1,
+    "tags": [
+      "demo",
+      "output"
+    ],
+    "archived": false,
+    "documentation": {
+      "responsibility": "独立组织工具分类，通过 ID 关联业务",
+      "boundary": "本模块通过稳定 ID 与其他模块关联",
+      "children_summary": "按需展开直接子节点",
+      "expand_when": "当前摘要不足以解释规则或定位工具",
+      "purpose": "独立组织工具分类，通过 ID 关联业务",
+      "terms": {
+        "逾期": "到期日早于判断日且余额大于零",
+        "争议": "账单待人工核对，禁止自动催款"
+      },
+      "inputs": {
+        "date": "ISO 日期",
+        "customer_ids": "客户范围，空表示本地全部"
+      },
+      "outputs": {
+        "result": "规则判断或工具结果"
+      },
+      "preconditions": [
+        "使用本地演示数据",
+        "日期有效，金额以整数分表示"
+      ],
+      "rules": [],
+      "invariants": [
+        "业务规则由原子工具重检"
+      ],
+      "transitions": [
+        "待判断 → 可催款/争议排除 → 草稿"
+      ],
+      "process": [
+        "读取摘要",
+        "展开规则及关联模块",
+        "原子工具执行并验证"
+      ],
+      "technical": "通过受控 demo 适配器访问 SQLite；不提供任意 SQL。",
+      "implementation_ref": "demo.v1",
+      "implementation_version": "1",
+      "documented_implementation_version": "1",
+      "examples": {
+        "normal": "2026-12-20 判断到期日 2026-12-01 的未结账单",
+        "boundary": "到期日等于判断日不逾期",
+        "exception": "争议账单排除"
+      }
+    }
+  },
+  {
+    "id": "tool-analysis",
+    "kind": "output",
+    "name": "业务判断",
+    "parent_id": "tools-root",
+    "summary": "",
+    "version": 1,
+    "tags": [
+      "demo",
+      "output"
+    ],
+    "archived": false,
+    "documentation": {
+      "responsibility": "",
+      "boundary": "本模块通过稳定 ID 与其他模块关联",
+      "children_summary": "按需展开直接子节点",
+      "expand_when": "当前摘要不足以解释规则或定位工具",
+      "purpose": "",
+      "terms": {
+        "逾期": "到期日早于判断日且余额大于零",
+        "争议": "账单待人工核对，禁止自动催款"
+      },
+      "inputs": {
+        "date": "ISO 日期",
+        "customer_ids": "客户范围，空表示本地全部"
+      },
+      "outputs": {
+        "result": "规则判断或工具结果"
+      },
+      "preconditions": [
+        "使用本地演示数据",
+        "日期有效，金额以整数分表示"
+      ],
+      "rules": [],
+      "invariants": [
+        "业务规则由原子工具重检"
+      ],
+      "transitions": [
+        "待判断 → 可催款/争议排除 → 草稿"
+      ],
+      "process": [
+        "读取摘要",
+        "展开规则及关联模块",
+        "原子工具执行并验证"
+      ],
+      "technical": "通过受控 demo 适配器访问 SQLite；不提供任意 SQL。",
+      "implementation_ref": "demo.v1",
+      "implementation_version": "1",
+      "documented_implementation_version": "1",
+      "examples": {
+        "normal": "2026-12-20 判断到期日 2026-12-01 的未结账单",
+        "boundary": "到期日等于判断日不逾期",
+        "exception": "争议账单排除"
+      }
+    }
+  },
+  {
+    "id": "tool-actions",
+    "kind": "output",
+    "name": "完整业务动作",
+    "parent_id": "tools-root",
+    "summary": "",
+    "version": 1,
+    "tags": [
+      "demo",
+      "output"
+    ],
+    "archived": false,
+    "documentation": {
+      "responsibility": "",
+      "boundary": "本模块通过稳定 ID 与其他模块关联",
+      "children_summary": "按需展开直接子节点",
+      "expand_when": "当前摘要不足以解释规则或定位工具",
+      "purpose": "",
+      "terms": {
+        "逾期": "到期日早于判断日且余额大于零",
+        "争议": "账单待人工核对，禁止自动催款"
+      },
+      "inputs": {
+        "date": "ISO 日期",
+        "customer_ids": "客户范围，空表示本地全部"
+      },
+      "outputs": {
+        "result": "规则判断或工具结果"
+      },
+      "preconditions": [
+        "使用本地演示数据",
+        "日期有效，金额以整数分表示"
+      ],
+      "rules": [],
+      "invariants": [
+        "业务规则由原子工具重检"
+      ],
+      "transitions": [
+        "待判断 → 可催款/争议排除 → 草稿"
+      ],
+      "process": [
+        "读取摘要",
+        "展开规则及关联模块",
+        "原子工具执行并验证"
+      ],
+      "technical": "通过受控 demo 适配器访问 SQLite；不提供任意 SQL。",
+      "implementation_ref": "demo.v1",
+      "implementation_version": "1",
+      "documented_implementation_version": "1",
+      "examples": {
+        "normal": "2026-12-20 判断到期日 2026-12-01 的未结账单",
+        "boundary": "到期日等于判断日不逾期",
+        "exception": "争议账单排除"
+      }
+    }
+  }
+]

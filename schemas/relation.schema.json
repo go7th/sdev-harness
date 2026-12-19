@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "source": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+      "title": "Source",
+      "type": "string"
+    },
+    "target": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+      "title": "Target",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "depends",
+        "calls",
+        "data",
+        "maps"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "version": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "target",
+    "kind"
+  ],
+  "title": "Relation",
+  "type": "object"
+}

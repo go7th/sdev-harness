@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdev-harness"
+version = "0.1.0"
+description = "Software Development Harness — business understanding, controlled execution and capability capture"
+requires-python = ">=3.12"
+dependencies = ["fastapi==0.135.3", "uvicorn==0.44.0", "pydantic==2.12.5", "jsonschema==4.26.0", "httpx==0.28.1", "mcp==1.26.0"]
+
+[project.optional-dependencies]
+dev = ["pytest==7.4.3", "playwright==1.58.0"]
+
+[project.scripts]
+sdh = "adapters.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["core*", "adapters*", "business*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
