@@ -29,6 +29,20 @@ sdh --db runtime/demo/harness.sqlite3 serve
 
 人工凭据文件生成在该数据库所在目录；生产环境应使用独立身份系统和只读部署，见 [部署与权限](docs/security.md)。
 
+## 通过 ServiceMonitor 启动
+
+本机已接入同级 `ServiceMonitor/projects.yaml` 的 **OPC → Software Development Harness**。打开 ServiceMonitor（默认 http://localhost:7788），重载配置后点击启动；项目 README 也可在面板中直接查看。
+
+面板在项目根目录执行：
+
+```bash
+exec .venv/bin/sdh serve --port 8877
+```
+
+配置环境变量 `SDH_PUBLIC_ORIGIN=http://127.0.0.1:8877`、`SDH_MODEL_MODE=demo`，访问 **http://127.0.0.1:8877**。该端口避开本机 Memora 使用的 8765；请使用配置中的 `127.0.0.1` 地址，Host/Origin 安全检查不接受任意别名。首次运行前仍须完成上面的依赖安装。
+
+人工登录口令位于项目 `runtime/operator.key`，由本机操作员读取后输入页面，不写入面板配置、README 或 Git。运行数据库位于 `runtime/harness.sqlite3`。页面由同一进程提供，不需要额外启动前端；停止操作由 ServiceMonitor 管理。
+
 ## 走完样例
 
 1. 登录，展开“本地经营项目 → 财务域 → 账单”，点击查看规则与技术说明。图中选择节点可定位树。
@@ -129,7 +143,7 @@ python -m playwright install chromium
 python scripts/browser-smoke.py
 ```
 
-实际执行记录见 [验证报告](docs/verification.md) 和 [基准原始数据](docs/benchmark.json)。当前执行环境禁止监听 loopback 及启动 Chrome；所以 HTTP 全链路使用 FastAPI TestClient，前端交互使用真实 `app.js` + DOM + API 验证，**未完成可视浏览器验证**。已提供 Playwright 脚本，不将未运行成功的项目算作通过。
+实际执行记录见 [验证报告](docs/verification.md) 和 [基准原始数据](docs/benchmark.json)。已通过 FastAPI/CLI/MCP 自动化测试、真实 `app.js` + DOM/API 交互测试，以及 Chrome 中的完整审批执行流程和移动端宽度检查；已通过 ServiceMonitor 在 8877 启动真实 HTTP 服务，并验证浏览器登录、图加载与退出。Playwright 脚本的完整业务测试采用路由转发到真实 FastAPI TestClient，独立临时数据库不污染默认业务数据。
 
 ## 设计和限制
 

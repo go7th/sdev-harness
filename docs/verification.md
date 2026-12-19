@@ -34,10 +34,16 @@
 
 合成导入测量 0.294 秒。路径、父节点和关系邻接查询计划均使用相应索引。这些数字取决于机器、SQLite 缓存、数据形状与负载，不代表大规模、冷盘或分布式生产吞吐。
 
-## 未通过环境验证 / 未接入
+## 后续权限恢复后的实测（2026-12-20）
 
-- 当前工具沙箱禁止 bind loopback，`sdh serve` 实际启动到 ASGI 生命周期后监听端口收到 `operation not permitted`。因此没有把“本环境浏览器可访问已运行服务”算作通过。普通本机运行命令已提供。
-- 当前未预装 Playwright Chromium；使用已有 Chrome 也被操作系统拒绝启动。`scripts/browser-smoke.py` 已提供，但**本次没有完成真实浏览器渲染、视觉或移动端截图验证**。DOM 交互验证不等同视觉验证。
+- 已在 ServiceMonitor 的 OPC 分组注册 `sdev-harness`，启动命令 `exec .venv/bin/sdh serve --port 8877`，固定 `SDH_PUBLIC_ORIGIN=http://127.0.0.1:8877` 与演示模型。配置重载及组件启动 API 均成功，真实 `/api/meta` 响应正确。
+- ServiceMonitor 的项目 README 接口已验证能读取新增的启动说明。8877 避开原配置中 Memora 的 8765。
+- 使用已安装的 Google Chrome 执行 `scripts/browser-smoke.py`，登录、懒加载树、受控说明、图提案与应用、判断确认、沙箱测试、最终确认、执行与结果、hash 查询全部通过；390px 移动端没有横向溢出，JavaScript 错误为零。生成并检查了桌面及移动端截图。该完整业务测试通过 Playwright 路由访问真实 FastAPI TestClient，使用独立临时数据库。
+- 另用 Chrome 直接访问 ServiceMonitor 管理的 **真实 HTTP 服务 http://127.0.0.1:8877**，完成实际登录、图节点加载与退出，无 JavaScript 错误。该项没有使用路由替代 HTTP。
+- 首轮曾因受限环境无法监听端口/启动 Chrome；权限恢复后，上述两项已补测通过，旧阻塞不再适用。
+
+## 仍未接入的能力
+
 - Starlette 1.6.0 的 TestClient 给出 httpx 迁移弃用警告；测试通过，未来升级可迁移其推荐客户端。本次保留测试过的依赖锁。
 - 真实模型只测试配置、模拟成功响应、Schema 和预算失败路径，未使用真实密钥/远程模型；真实消息、远程测试环境、OS 容器沙箱、向量检索、SSO、外部审计锚和分布式执行未接入。
 - 没有部署到公网。GitHub 远程提交状态以最终交付消息及实际远程分支为准；本记录不把未完成推送写为成功。

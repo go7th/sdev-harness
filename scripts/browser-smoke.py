@@ -67,5 +67,5 @@ with tempfile.TemporaryDirectory(prefix='sdh-browser-') as directory:
         page.screenshot(path=str(artifact/'console-mobile.png'),full_page=True)
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1')
         assert not errors,errors
-        print(json.dumps({'ok':True,'checks':['login','lazy tree','controlled documentation','graph proposal and apply','human judgment','isolated test','final approval','execution verification','draft results','hash lookup','mobile width'],'js_errors':errors,'transport':'Playwright route → real FastAPI TestClient (loopback binding forbidden in sandbox)'},ensure_ascii=False))
+        print(json.dumps({'ok':True,'checks':['login','lazy tree','controlled documentation','graph proposal and apply','human judgment','isolated test','final approval','execution verification','draft results','hash lookup','mobile width'],'js_errors':errors,'transport':'Playwright route → real FastAPI TestClient'},ensure_ascii=False))
         browser.close()
