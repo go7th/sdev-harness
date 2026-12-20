@@ -1,0 +1,381 @@
+{
+  "$defs": {
+    "AtomicModule": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "module_id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+          "title": "Module Id",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "input_schema": {
+          "title": "Input Schema",
+          "type": "object"
+        },
+        "output_schema": {
+          "title": "Output Schema",
+          "type": "object"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Rules",
+          "type": "array"
+        },
+        "source_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Source Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "module_id",
+        "purpose"
+      ],
+      "title": "AtomicModule",
+      "type": "object"
+    },
+    "Documentation": {
+      "additionalProperties": false,
+      "properties": {
+        "responsibility": {
+          "default": "",
+          "title": "Responsibility",
+          "type": "string"
+        },
+        "boundary": {
+          "default": "",
+          "title": "Boundary",
+          "type": "string"
+        },
+        "children_summary": {
+          "default": "",
+          "title": "Children Summary",
+          "type": "string"
+        },
+        "expand_when": {
+          "default": "",
+          "title": "Expand When",
+          "type": "string"
+        },
+        "purpose": {
+          "default": "",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "terms": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Terms",
+          "type": "object"
+        },
+        "inputs": {
+          "title": "Inputs",
+          "type": "object"
+        },
+        "outputs": {
+          "title": "Outputs",
+          "type": "object"
+        },
+        "preconditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Preconditions",
+          "type": "array"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "invariants": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Invariants",
+          "type": "array"
+        },
+        "transitions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Transitions",
+          "type": "array"
+        },
+        "process": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Process",
+          "type": "array"
+        },
+        "technical": {
+          "default": "",
+          "title": "Technical",
+          "type": "string"
+        },
+        "implementation_ref": {
+          "default": "",
+          "title": "Implementation Ref",
+          "type": "string"
+        },
+        "implementation_version": {
+          "default": "1",
+          "title": "Implementation Version",
+          "type": "string"
+        },
+        "documented_implementation_version": {
+          "default": "1",
+          "title": "Documented Implementation Version",
+          "type": "string"
+        },
+        "examples": {
+          "title": "Examples",
+          "type": "object"
+        }
+      },
+      "title": "Documentation",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "default": "input",
+          "enum": [
+            "input",
+            "output"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "summary": {
+          "default": "",
+          "maxLength": 4000,
+          "title": "Summary",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Tags",
+          "type": "array"
+        },
+        "archived": {
+          "default": false,
+          "title": "Archived",
+          "type": "boolean"
+        },
+        "documentation": {
+          "$ref": "#/$defs/Documentation"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Node",
+      "type": "object"
+    },
+    "Relation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$",
+          "title": "Target",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "depends",
+            "calls",
+            "data",
+            "maps"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "target",
+        "kind"
+      ],
+      "title": "Relation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "slug": {
+      "pattern": "^[a-z][a-z0-9-]{1,59}$",
+      "title": "Slug",
+      "type": "string"
+    },
+    "mode": {
+      "default": "new",
+      "enum": [
+        "new",
+        "legacy"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "stack": {
+      "const": "python-fastapi",
+      "default": "python-fastapi",
+      "enum": [
+        "python-fastapi"
+      ],
+      "title": "Stack",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/Node"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Nodes",
+      "type": "array"
+    },
+    "relations": {
+      "items": {
+        "$ref": "#/$defs/Relation"
+      },
+      "maxItems": 400,
+      "title": "Relations",
+      "type": "array"
+    },
+    "atomic_modules": {
+      "items": {
+        "$ref": "#/$defs/AtomicModule"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Atomic Modules",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "acceptance": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "minItems": 1,
+      "title": "Acceptance",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "slug",
+    "summary",
+    "nodes",
+    "atomic_modules",
+    "acceptance"
+  ],
+  "title": "ProjectBlueprint",
+  "type": "object"
+}

@@ -35,7 +35,7 @@
 
 ## 模型
 
-统一 `ModelAdapter.generate(operation, context, schema)`，四个 operation：understanding、plan、proposal、capture。输出类型分别是 Understanding、Workflow、Proposal、Capture。演示适配器是固定领域逻辑；真实 CompatibleJSONModel 发 HTTP JSON 请求，经相同 Schema 与业务策略校验。
+统一 `ModelAdapter.generate(operation, context, schema)`，业务运行的四个 operation：understanding、plan、proposal、capture，输出类型分别是 Understanding、Workflow、Proposal、Capture。工程新建与改造另有 project_blueprint、project_code，输出类型是 ProjectBlueprint、ProjectCode。演示适配器是固定领域逻辑；真实 CompatibleJSONModel 发 HTTP JSON 请求，经相同 Schema 与业务策略校验。
 
 模型没有数据库连接、人工凭据、shell 或文件 API。输出非法、模型请求失败或预算耗尽产生明确 model_failed/failed/capture_error，不能成为默认批准。图提案在回滚事务内预演差异；应用时由人发起且重新校验版本。context 上限 60KB、响应 256KB、每任务 8 次模型调用、HTTP 25 秒。图提案每请求一次调用，受同样上下文/输出与 HTTP 预算；没有后台无界模型循环。
 

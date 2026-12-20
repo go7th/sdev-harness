@@ -151,3 +151,55 @@ class Snapshot(Contract):
     tools: list[Tool] = Field(max_length=10000)
     relations: list[Relation] = Field(max_length=100000)
     workflows: list[Workflow] = Field(default_factory=list, max_length=10000)
+
+class AtomicModule(Contract):
+    id: ID
+    name: str = Field(min_length=1,max_length=200)
+    module_id: ID
+    purpose: str = Field(min_length=1,max_length=2000)
+    input_schema: dict = Field(default_factory=lambda:{'type':'object'})
+    output_schema: dict = Field(default_factory=lambda:{'type':'object'})
+    rules: list[str] = Field(default_factory=list,max_length=30)
+    source_refs: list[str] = Field(default_factory=list,max_length=30)
+
+class ProjectBlueprint(Contract):
+    name: str = Field(min_length=1,max_length=200)
+    slug: Annotated[str,Field(pattern=r'^[a-z][a-z0-9-]{1,59}$')]
+    mode: Literal['new','legacy'] = 'new'
+    stack: Literal['python-fastapi'] = 'python-fastapi'
+    summary: str = Field(min_length=1,max_length=4000)
+    nodes: list[Node] = Field(min_length=1,max_length=200)
+    relations: list[Relation] = Field(default_factory=list,max_length=400)
+    atomic_modules: list[AtomicModule] = Field(min_length=1,max_length=200)
+    assumptions: list[str] = Field(default_factory=list,max_length=30)
+    acceptance: list[str] = Field(min_length=1,max_length=30)
+    @model_validator(mode='after')
+    def structure(self):
+        ids={n.id for n in self.nodes}
+        if len(ids)!=len(self.nodes) or any(n.kind!='input' for n in self.nodes): raise ValueError('unique input business nodes required')
+        by_id={n.id:n for n in self.nodes}
+        roots=[n for n in self.nodes if n.parent_id is None]
+        if len(roots)!=1: raise ValueError('one project root required')
+        children={};queue=[roots[0].id];seen=set()
+        for n in self.nodes:
+            if n.parent_id:
+                if n.parent_id not in ids: raise ValueError('parent missing')
+                children.setdefault(n.parent_id,[]).append(n.id)
+        while queue:
+            current=queue.pop()
+            if current in seen: raise ValueError('ownership cycle')
+            seen.add(current);queue.extend(children.get(current,[]))
+        if seen!=ids: raise ValueError('unreachable business nodes')
+        if len({r.id for r in self.relations})!=len(self.relations): raise ValueError('duplicate relation id')
+        if any(r.source not in ids or r.target not in ids or r.kind=='maps' for r in self.relations): raise ValueError('invalid business relation')
+        if len({a.id for a in self.atomic_modules})!=len(self.atomic_modules): raise ValueError('duplicate atomic id')
+        if any(a.module_id not in ids for a in self.atomic_modules): raise ValueError('atomic module mapping missing')
+        return self
+
+class GeneratedFile(Contract):
+    path: str = Field(min_length=1,max_length=160)
+    content: str = Field(max_length=30000)
+
+class ProjectCode(Contract):
+    files: list[GeneratedFile] = Field(default_factory=list,max_length=40)
+    notes: list[str] = Field(default_factory=list,max_length=30)

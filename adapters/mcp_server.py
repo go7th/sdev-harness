@@ -41,6 +41,21 @@ def build_server(path=None):
     def audit_lookup(hash:str) -> dict:
         """Trace a recorded hash through business understanding, plan, approval and execution."""
         return safe(lambda:{'records':h.store.trail(hash),'integrity':h.store.verify_chain()})
+    @mcp.tool()
+    def project_plan(request:str,name:str,slug:str,mode:str='new',source_name:str|None=None) -> dict:
+        """Propose a new project or read-only legacy modernization; always requires protected human confirmation."""
+        from core.projects import Projects
+        return safe(lambda:Projects(h).create(request,name,slug,mode,source_name,MACHINE))
+    @mcp.tool()
+    def project_inspect(id:str) -> dict:
+        """Inspect confirmed or proposed business tree, graph and atomic contracts."""
+        from core.projects import Projects
+        return safe(lambda:Projects(h).get(id,MACHINE))
+    @mcp.tool()
+    def project_generate(id:str) -> dict:
+        """Generate only from an unchanged human-approved project plan; never overwrite a source or existing target."""
+        from core.projects import Projects
+        return safe(lambda:Projects(h).generate(id,MACHINE))
     return mcp
 
 def run(path=None): build_server(path).run(transport='stdio')

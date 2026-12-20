@@ -25,6 +25,11 @@ def main(argv=None):
     ta=sub.add_parser('audit'); ta.add_argument('--hash'); ta.add_argument('--task')
     integ=sub.add_parser('integrity').add_subparsers(dest='action',required=True); integ.add_parser('check')
     scope=sub.add_parser('scope-check'); scope.add_argument('paths',nargs='*')
+    projects=sub.add_parser('projects').add_subparsers(dest='action',required=True)
+    projects.add_parser('list')
+    pp=projects.add_parser('plan');pp.add_argument('request');pp.add_argument('--name',required=True);pp.add_argument('--slug',required=True);pp.add_argument('--mode',choices=['new','legacy'],default='new');pp.add_argument('--source-name')
+    pi=projects.add_parser('inspect');pi.add_argument('id')
+    pg=projects.add_parser('generate');pg.add_argument('id')
     args=p.parse_args(argv)
     try:
         if args.command=='integrity':
@@ -45,7 +50,14 @@ def main(argv=None):
             from adapters.mcp_server import run
             run(args.db); return 0
         h=Harness(args.db)
-        if args.command=='modules': out=h.factory.inspect(args.id,MACHINE) if args.action=='inspect' else h.factory.query(MACHINE,kind=args.kind,parent_id=args.parent,prefix=args.prefix)
+        if args.command=='projects':
+            from core.projects import Projects
+            projects=Projects(h)
+            if args.action=='plan':out=projects.create(args.request,args.name,args.slug,args.mode,args.source_name,MACHINE)
+            elif args.action=='inspect':out=projects.get(args.id,MACHINE)
+            elif args.action=='list':out=projects.list(MACHINE)
+            else:out=projects.generate(args.id,MACHINE)
+        elif args.command=='modules': out=h.factory.inspect(args.id,MACHINE) if args.action=='inspect' else h.factory.query(MACHINE,kind=args.kind,parent_id=args.parent,prefix=args.prefix)
         elif args.command=='workflows': out=h.registry.list(MACHINE) if args.action=='list' else h.create('复用已沉淀的催款草稿流程',{'date':args.date,'customer_ids':[x for x in args.customers.split(',') if x]},MACHINE,args.id)
         elif args.command=='tasks':
             if args.action=='create': out=h.create(args.request,{'date':args.date},MACHINE)

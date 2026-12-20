@@ -16,8 +16,10 @@ class SemanticSearch(Protocol):
     def search(self, text: str, limit: int, budget: int) -> list[dict]: ...
 
 class DemoModel:
-    mode='demo — 固定催款领域演示解析器，非通用自然语言 AI'
+    mode='demo — 固定领域与工程模板演示解析器，非通用自然语言 AI'
     def generate(self,operation,context,schema):
+        if operation=='understanding' and context.get('extension_id')=='generated-project':
+            return schema.model_validate({'explanation':'按本工程已确认业务模型理解需求；原子能力尚待实现与验证。','module_ids':[n['id'] for n in context['modules']],'relation_ids':[r['id'] for r in context['relations']],'rules':{n['id']:n['version'] for n in context['modules']},'assumptions':['演示模式仅组织已有结构，不声称完成通用业务理解'],'ambiguities':['请核对需求与规划边界'],'candidates':[{'id':'project-review','judgment':'在已确认模块范围内定位原子能力并报告缺口','expected':'未实现能力明确不可执行','acceptance':['不绕过能力缺口']}],'warnings':context.get('warnings',[])})
         if operation=='understanding':
             if not any(x in context['request'] for x in ('逾期','催款','草稿','复用')): raise Fault('演示解析器仅支持逾期催款草稿领域；请配置真实模型和相应业务扩展',422)
             u={'explanation':'按指定日期识别未清偿且非争议的逾期账单，按客户生成草稿；不发送消息。',

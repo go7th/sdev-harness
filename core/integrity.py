@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from core.store import ROOT
 PROTECTED=('core','adapters','schemas','web','scripts','tests','docs')
-EXTRA=('README.md','.env.example','.gitignore','business/extension.py','business/tools/registry.py','AGENTS.md','business/AGENTS.md','pyproject.toml','requirements.lock','scripts/maintain-baseline.py')
+EXTRA=('project-blueprint.json','business/project_extension.py','README.md','.env.example','.gitignore','business/extension.py','business/tools/registry.py','AGENTS.md','business/AGENTS.md','pyproject.toml','requirements.lock','scripts/maintain-baseline.py')
 
 def protected_files(root=ROOT):
     paths=set()

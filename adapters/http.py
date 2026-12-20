@@ -5,10 +5,19 @@ from fastapi import FastAPI,Request,BackgroundTasks
 from fastapi.responses import JSONResponse,FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
-from core.contracts import Contract,Snapshot,Proposal
+from core.contracts import Contract,Snapshot,Proposal,ProjectBlueprint
 from core.store import Fault,ROOT
 from core.service import Harness
 from adapters.auth import Auth
+
+class ProjectCreate(Contract):
+    request:str=Field(min_length=1,max_length=4000)
+    name:str=Field(min_length=1,max_length=200)
+    slug:str
+    mode:str='new'
+    source_name:str|None=None
+class ProjectEdit(Contract): version:int; blueprint:ProjectBlueprint
+class ProjectConfirm(Contract): version:int; binding:str
 
 class Login(Contract): password:str=Field(max_length=200)
 class Create(Contract): request:str; params:dict; workflow_id:str|None=None
@@ -26,6 +35,8 @@ class Publication(Contract): version:int; status:str
 def create_app(path=None,model=None):
     app=FastAPI(title='Software Development Harness',version='0.1.0')
     h=Harness(path,model); auth=Auth(h.store); app.state.harness=h; app.state.auth=auth
+    from core.projects import Projects
+    projects=Projects(h); app.state.projects=projects
     origin=os.environ.get('SDH_PUBLIC_ORIGIN','http://127.0.0.1:8765')
     @app.exception_handler(Fault)
     async def fault(request,exc): return JSONResponse({'error':str(exc),'details':exc.details},status_code=exc.status)
@@ -66,6 +77,18 @@ def create_app(path=None,model=None):
         import hashlib
         with h.store.tx() as c: c.execute('DELETE FROM sessions WHERE token_hash=?',(hashlib.sha256(r.cookies.get('sdh_session','').encode()).hexdigest(),))
         response=JSONResponse({'ok':True}); response.delete_cookie('sdh_session'); return response
+    @app.get('/api/project-plans')
+    def project_list(r:Request): return projects.list(principal(r))
+    @app.post('/api/project-plans')
+    def project_create(body:ProjectCreate,r:Request): return projects.create(body.request,body.name,body.slug,body.mode,body.source_name,principal(r))
+    @app.get('/api/project-plans/{id}')
+    def project_get(id:str,r:Request): return projects.get(id,principal(r))
+    @app.post('/api/project-plans/{id}/revise')
+    def project_revise(id:str,body:ProjectEdit,r:Request): return projects.revise(id,body.version,body.blueprint.model_dump(),principal(r))
+    @app.post('/api/project-plans/{id}/confirm')
+    def project_confirm(id:str,body:ProjectConfirm,r:Request): return projects.confirm(id,body.version,body.binding,principal(r))
+    @app.post('/api/project-plans/{id}/generate')
+    def project_generate(id:str,r:Request): return projects.generate(id,principal(r))
     @app.get('/api/modules')
     def modules(r:Request,kind:str='input',parent_id:str|None=None,prefix:str|None=None,q:str='',tag:str|None=None,depth:int|None=None,limit:int=50,offset:int=0,budget:int=1000,mode:str='management'):
         return h.factory.query(principal(r),kind=kind,parent_id=parent_id,prefix=prefix,q=q,tag=tag,depth=depth,limit=limit,offset=offset,budget=budget,mode=mode)
@@ -145,6 +168,7 @@ def create_app(path=None,model=None):
     @app.get('/api/drafts')
     def drafts(r:Request):
         principal(r).require('business.read')
+        if h.extension.id=='generated-project': return []
         with h.store.connect() as c: return [dict(x) for x in c.execute('SELECT * FROM drafts ORDER BY rowid DESC LIMIT 100')]
     @app.get('/')
     def index(): return FileResponse(ROOT/'web/index.html')

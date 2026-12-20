@@ -1,0 +1,47 @@
+{
+  "$defs": {
+    "GeneratedFile": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "content": {
+          "maxLength": 30000,
+          "title": "Content",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "content"
+      ],
+      "title": "GeneratedFile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "files": {
+      "items": {
+        "$ref": "#/$defs/GeneratedFile"
+      },
+      "maxItems": 40,
+      "title": "Files",
+      "type": "array"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 30,
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "title": "ProjectCode",
+  "type": "object"
+}

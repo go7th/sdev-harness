@@ -31,8 +31,12 @@ SAFE_REVISE={'awaiting_judgment','awaiting_test','test_failed','awaiting_final',
 class Harness:
     def __init__(self,path=None,model=None,extension=None):
         if extension is None:
-            from business.extension import CollectionExtension
-            extension=CollectionExtension()
+            if (ROOT/'project-blueprint.json').is_file():
+                from business.project_extension import ProjectExtension
+                extension=ProjectExtension()
+            else:
+                from business.extension import CollectionExtension
+                extension=CollectionExtension()
         self.extension=extension
         self.store=Store(path or ROOT/'runtime/harness.sqlite3')
         self.extension.initialize_storage(self.store)
@@ -147,7 +151,7 @@ class Harness:
                     rel=json.loads(r[0]); relations[rel['id']]=rel
                     queue.extend([rel['source'],rel['target']])
             warnings=[x for n in modules for x in n['warnings']]
-            context={'request':t['request'],'params':t['params'],'root_summary':summary,'modules':modules,'relations':list(relations.values()),'warnings':warnings}
+            context={'request':t['request'],'params':t['params'],'root_summary':summary,'modules':modules,'relations':list(relations.values()),'warnings':warnings,'extension_id':self.extension.id}
             self.store.audit(c,actor.id,'business.context',{'revision':self.store.revision(c),'modules':modules,'relations':list(relations.values()),'context_hash':digest(context)},t['id'])
             u=self._model(c,t,'understanding',context,Understanding,actor)
             available={n['id']:n for n in modules}
