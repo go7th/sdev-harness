@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "algorithm": "sha256",
-  "head": "29ee77b79f9124e7e1a7f32acaa11e45669ecc2ff0cd4779376b1e30774e0ca6",
+  "head": "32f970b2b9924004e60c19cbab414904123307afab34e04112e478b5a0b33d89",
   "files": {
     ".env.example": "73fb347d4b10fbb015b6adee834cef953333960df8836489ac8971f0d9ef9a33",
     ".gitignore": "6c024eda2344b8483abbd7eed66f0d2fbeb997d80fe995e4074443d2a89b8ff8",
@@ -52,7 +52,7 @@
     "scripts/dom-api-bridge.py": "d7692b17f67518bde6cd9cdf015631b4b6dbf21ff56bb9cf150668d6af5342b3",
     "scripts/dom-smoke.mjs": "132e4f89d21b9c03e7d8f7329e1c3453eb7031c42365dfe5ef148796f6a752d7",
     "scripts/maintain-baseline.py": "7ee5e8eb8b7051004c9153127f1958f954767859b076898581a270116cbb7337",
-    "scripts/projects-browser-smoke.py": "288109e719459d0965120c02f97dfa714a2baea489cae54dee769bd21b8697ec",
+    "scripts/projects-browser-smoke.py": "a9cda87412b269f60df72d92d16a77a53d3945adff0fa96a3f56150f1116e2ad",
     "scripts/seed_package.py": "856f463b4ba58b8201b6781293c0231a2313aba9ac0a61515773b29920fcda0d",
     "tests/conftest.py": "90134e6a30e5d678899e58226301c331d378ef93523536ef8e8a4bb67cf91ce9",
     "tests/test_adapters.py": "559568748b954d3a52863983d53300821c5076dc89fda247b120f917ed38cd03",
@@ -60,9 +60,9 @@
     "tests/test_integrity.py": "901d6d4e872869deee9d08e1a7e2d7863370ec51909a823931fb2e73f9566f02",
     "tests/test_projects.py": "8e1846f8e9d28582fc50b83defb0dd9fcfa427c2fbdb3c03162b8907b7b5c32a",
     "tests/test_runtime.py": "864d6aaf82dbf9d0e08f23d8380fb69b0543448236e3bc3843002845bb4273c6",
-    "web/app.js": "4fd9185d14221b00d520532ec59e9a4c33d36c6622d03344718a0adaedd0840b",
+    "web/app.js": "a0d59af9c5eaa044352ab5976fed56b68e2af6f6179b5df4f2d0225187b451d4",
     "web/index.html": "7b3de47dcd63466b93ba7e1bfba8812d68d34a744818cfa882c344663633135b",
-    "web/projects.js": "b64ad674929feb093a3e44dc62fc8e455b1e87263666f5f40c01236871301aea",
+    "web/projects.js": "d28ec3e2537001b7355c57cf65993b72f02ea906a3c3a13484de2a471a09d85a",
     "web/style.css": "fd207f57ddb08e5c5fac822061134fadc763e029e0583da8c22eeefa4799a523"
   }
 }

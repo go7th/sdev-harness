@@ -13,6 +13,6 @@ async function show(id){const d=await api('/project-plans/'+id);if(selected===id
  if(d.result){root.append(make('p','工程已生成：'+d.result.target));detail(root,'生成清单与实现状态',{notes:d.result.notes,business_status:d.result.business_status,files:Object.keys(d.result.files)});const instructions=make('pre',`cd ${d.result.target}\npython3.12 -m venv .venv\n.venv/bin/python -m pip install -r requirements.txt\n./sdh serve`);root.append(instructions)}
 }
 async function refresh(){const plans=await api('/project-plans');$('project-list').replaceChildren();for(const p of plans)button($('project-list'),p.blueprint.name+' · '+p.blueprint.mode+' · '+p.state,()=>show(p.id));}
-window.sdhProjectRefresh=refresh;
+window.sdhProjectRefresh=refresh;window.sdhOpenProjectPlan=show;
 $('project-mode').onchange=()=>$('project-source-label').hidden=$('project-mode').value!=='legacy';
 $('project-form').onsubmit=async e=>{e.preventDefault();const b=$('project-form').querySelector('button');b.disabled=true;try{const d=await api('/project-plans',{request:$('project-request').value,name:$('project-name').value,slug:$('project-slug').value,mode:$('project-mode').value,source_name:$('project-mode').value==='legacy'?$('project-source').value:null});version=-1;await refresh();await show(d.id)}catch(e){error(e)}finally{b.disabled=false}};

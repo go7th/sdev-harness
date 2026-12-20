@@ -38,6 +38,11 @@ with tempfile.TemporaryDirectory(prefix='sdh-project-browser-') as directory:
             assert (target/'.sdh/core/service.py').is_file()
             assert (target/'AGENTS.md').is_file()
             assert page.locator('#project-view svg .graph-node').count()>0
+        page.locator('#reload').click()
+        page.get_by_role('button',name='最近记录',exact=True).click()
+        page.get_by_role('button',name='查看项目规划',exact=False).first.wait_for()
+        page.get_by_role('button',name='查看项目规划',exact=False).first.click()
+        page.locator('#project-state').filter(has_text='generated').wait_for()
         assert source.read_bytes()==original
         assert not errors,errors
         browser.close();print('New + legacy project browser planning, protected confirmation, generation, tree/graph preview passed; original source unchanged; no JS errors')
