@@ -40,6 +40,8 @@ with tempfile.TemporaryDirectory(prefix='sdh-project-browser-') as directory:
             assert page.locator('#project-view svg .graph-node').count()>0
         page.locator('#reload').click()
         page.get_by_role('button',name='最近记录',exact=True).click()
+        record=page.locator('#audit-records details').filter(has_text='查看项目规划').first
+        record.locator('summary').click()
         page.get_by_role('button',name='查看项目规划',exact=False).first.wait_for()
         page.get_by_role('button',name='查看项目规划',exact=False).first.click()
         page.locator('#project-state').filter(has_text='generated').wait_for()

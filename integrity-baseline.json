@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "algorithm": "sha256",
-  "head": "32f970b2b9924004e60c19cbab414904123307afab34e04112e478b5a0b33d89",
+  "head": "2804e91b6e2646a50739cb1b02a3f0d60d6c1c6a6eec8e47d429702c66658537",
   "files": {
     ".env.example": "73fb347d4b10fbb015b6adee834cef953333960df8836489ac8971f0d9ef9a33",
     ".gitignore": "6c024eda2344b8483abbd7eed66f0d2fbeb997d80fe995e4074443d2a89b8ff8",
@@ -52,7 +52,7 @@
     "scripts/dom-api-bridge.py": "d7692b17f67518bde6cd9cdf015631b4b6dbf21ff56bb9cf150668d6af5342b3",
     "scripts/dom-smoke.mjs": "132e4f89d21b9c03e7d8f7329e1c3453eb7031c42365dfe5ef148796f6a752d7",
     "scripts/maintain-baseline.py": "7ee5e8eb8b7051004c9153127f1958f954767859b076898581a270116cbb7337",
-    "scripts/projects-browser-smoke.py": "a9cda87412b269f60df72d92d16a77a53d3945adff0fa96a3f56150f1116e2ad",
+    "scripts/projects-browser-smoke.py": "f15b1fac42f5d9a1f299a72b8d1923e950b86306ab450d7fa0640b9ed2a67a1d",
     "scripts/seed_package.py": "856f463b4ba58b8201b6781293c0231a2313aba9ac0a61515773b29920fcda0d",
     "tests/conftest.py": "90134e6a30e5d678899e58226301c331d378ef93523536ef8e8a4bb67cf91ce9",
     "tests/test_adapters.py": "559568748b954d3a52863983d53300821c5076dc89fda247b120f917ed38cd03",
