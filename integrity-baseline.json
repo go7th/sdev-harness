@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "algorithm": "sha256",
-  "head": "2804e91b6e2646a50739cb1b02a3f0d60d6c1c6a6eec8e47d429702c66658537",
+  "head": "9f3a74abf3a8a8ca25ca95fa0e0757d1e520095c26ed9c128e5d405919a026c8",
   "files": {
     ".env.example": "73fb347d4b10fbb015b6adee834cef953333960df8836489ac8971f0d9ef9a33",
     ".gitignore": "6c024eda2344b8483abbd7eed66f0d2fbeb997d80fe995e4074443d2a89b8ff8",
     "AGENTS.md": "ad2e16c08f0cd6edfeebfe218f1fa5bd166e5eca2eac5b72cd634a2b35d754ee",
-    "README.md": "7409d54b2aba8f78830258146bf43a58eb1967c5b4d6f29b599a1ccbc6597ce5",
+    "README.md": "8bc13023eb7f71ee57418f285341778efd1713dba058aca1e025f69c10ff7e65",
     "adapters/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "adapters/auth.py": "05a9b7acd8db5c295da809206444e37e97917415c67c3cef02f1a1284d71796e",
     "adapters/cli.py": "285cc3d6cab212cd5e24c58444bbabd8e87263b8da820d30ec5da961d6e73283",

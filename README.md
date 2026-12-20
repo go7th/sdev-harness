@@ -15,6 +15,30 @@ Software Development Harness 是**随工程一起交付、约束后续迭代的�
 - **新项目**：用户需求 → 业务树、关系图与原子能力规划 → 人工确认 → 新工程 + 独立底座 + 迭代约束。
 - **已有项目改造**：只读分析旧代码 → 在旧项目同级目录生成新业务树、关系图和能力规划 → 人工确认 → 结合规划与旧代码上下文，在另一个同级目录生成新代码和底座。原工程不改写、不覆盖，也不会执行旧工程脚本。
 
+```mermaid
+flowchart TD
+    NEW["新项目需求"] --> PLAN["梳理业务树、关系图与原子能力"]
+    OLD["已有项目 + 改造目标"] --> READ["只读采样旧代码<br/>原工程保持不变"]
+    READ --> REVIEWFILES["原工程同级目录<br/>生成待审查业务树与关系图"]
+    REVIEWFILES --> PLAN
+    PLAN --> REVIEW{"人工确认本版规划？"}
+    REVIEW -->|"修改"| EDIT["调整模块、关系与能力契约"]
+    EDIT --> PLAN
+    REVIEW -->|"确认"| GEN["校验规划、源码与底座版本<br/>生成到新的工程目录"]
+    GEN --> APP["新业务代码 / 待实现接口"]
+    GEN --> BASE["独立开发底座<br/>业务视图 + 能力目录 + AI 约束"]
+    APP --> ITERATE["后续迭代：按业务理解与能力组合推进"]
+    BASE --> ITERATE
+    classDef source fill:#eef2ff,stroke:#7188dc,color:#24365b
+    classDef human fill:#fff3d9,stroke:#d7a94b,color:#624716
+    classDef result fill:#e8f6ee,stroke:#61a97a,color:#244c34
+    class NEW,OLD,READ,REVIEWFILES,PLAN source
+    class REVIEW,EDIT human
+    class GEN,APP,BASE,ITERATE result
+```
+
+图中展示两种模式的工程生成路径。未实现能力生成接口并标注状态；模型生成的业务代码仍需审查与测试，不会直接执行。
+
 生成的工程携带自己的业务说明、能力目录、Web 控制台、CLI/MCP、AI 规则与完整性基线。后续迭代先检查当前业务模型和能力，再组合、开发或补齐所需业务实现。
 
 ### 主要解决两个问题
@@ -41,16 +65,62 @@ Software Development Harness 是**随工程一起交付、约束后续迭代的�
 | 输出模块：工具执行 | 用独立工具树管理原子工具及已沉淀的模块工具，通过稳定 ID 关联业务模块，支持按需求发现、组合、测试、执行与验证 |
 | 模块工厂：结构管理 | 新增、移动、修改、删除、查询业务/工具模块，建立和解除关系，统一检查结构、引用及版本 |
 
-```text
-需求
-  → 理解业务逻辑与模块关系
-  → 提出判断，人工确认
-  → 查找模块工具；不足时向下展开并跨模块检索
-  → 组合原子能力，形成当前任务的执行计划
-  → 人工选择测试方式，测试或明确跳过
-  → 人工最终确认，执行并验证
-  → 沉淀对应业务模块的候选工具，供后续复用或重新组合
+```mermaid
+flowchart TB
+    REQUEST["用户需求"] --> INPUT["输入：理解业务逻辑<br/>按需读取模块与关系"]
+    INPUT --> JUDGE{"人工确认判断"}
+    JUDGE --> DISCOVER["输出：查找已有模块工具"]
+    DISCOVER --> SUITABLE{"能满足当前需求？"}
+    SUITABLE -->|"是"| COMPOSE["形成当前任务计划"]
+    SUITABLE -->|"否"| EXPAND["向子模块及关联模块展开"]
+    EXPAND --> ATOMS["发现原子能力"]
+    ATOMS --> COMPOSE
+    COMPOSE --> TEST["人工选择测试方式<br/>完成测试或明确跳过"]
+    TEST --> TESTOK{"测试通过或已明确跳过？"}
+    TESTOK -->|"是"| FINAL{"人工最终确认"}
+    TESTOK -->|"否"| RETEST["修改计划或重新选择测试方式"]
+    RETEST --> TEST
+    FINAL --> EXECUTE["受控执行与业务验证"]
+    EXECUTE -->|"验证成功"| SAVE["沉淀为候选模块工具"]
+    SAVE -. "后续任务重新检查并复用" .-> DISCOVER
+    EXECUTE -->|"失败"| RECOVER["失败记录 / 补偿 / 待人工处理"]
+    classDef human fill:#fff3d9,stroke:#d7a94b,color:#624716
+    class JUDGE,TEST,FINAL human
 ```
+
+业务树表达归属，工具树独立组织能力，跨模块关系和稳定 ID 映射把它们连接起来：
+
+```mermaid
+flowchart TB
+    subgraph BUSINESS["输入：业务模块树与跨模块关系"]
+        B0["项目"] --> B1["财务域"]
+        B0 --> B2["客户模块"]
+        B0 --> B3["争议处理模块"]
+        B0 --> B4["消息域"]
+        B1 --> B11["账单模块"]
+        B4 --> B41["草稿模块"]
+        B11 -. "依赖规则" .-> B3
+        B11 -. "客户归属" .-> B2
+        B11 -. "业务调用" .-> B41
+    end
+    subgraph CAPABILITIES["输出：独立工具树"]
+        T0["工具目录"] --> T1["业务判断"]
+        T0 --> T2["完整业务动作"]
+        T1 --> A1["判断催款资格"]
+        T1 --> A3["验证草稿结果"]
+        T2 --> A2["创建消息草稿"]
+        T2 --> A4["撤销本任务草稿"]
+    end
+    B11 -. "稳定 ID 映射" .-> A1
+    B41 -. "稳定 ID 映射" .-> A2
+    A1 --> COMBINED["AI 按需组合的模块工具<br/>验证后作为候选沉淀"]
+    A2 --> COMBINED
+    A3 --> COMBINED
+    A4 -. "失败时补偿" .-> COMBINED
+    COMBINED -. "关联回业务模块" .-> B1
+```
+
+图中实线树边表达各自目录的归属，虚线标注跨模块依赖、业务映射与沉淀联系；两棵树不要求同构。组合工具保留原子能力和业务约束，后续可以按新需求重新组合。
 
 权限、确认、版本校验、执行边界和审计由框架运行时负责。它们为动态组合提供稳定约束；具体业务步骤由任务所需能力决定。
 
@@ -274,11 +344,23 @@ tests/                自动化测试
 
 首次运行没有已沉淀的高层催款工具，系统查找相应原子能力，形成以下组合，并在控制台展示发现过程和数据依赖：
 
-```text
-判断催款资格
-  → 得到非争议逾期账单，按客户聚合
-  → 为每个符合条件的客户创建草稿
-  → 验证草稿范围、金额及幂等结果
+```mermaid
+flowchart TD
+    START["已确认的日期与客户范围"] --> ELIGIBILITY["原子工具：判断催款资格"]
+    ELIGIBILITY --> FILTER["到期日早于判断日<br/>余额大于零<br/>排除争议账单"]
+    FILTER --> GROUP["按客户聚合非争议逾期账单"]
+    GROUP --> DRAFT["原子工具：创建消息草稿<br/>有界逐客户处理 / 同任务幂等"]
+    DRAFT --> VERIFY["原子工具：验证草稿结果"]
+    VERIFY --> CHECK{"范围、金额与数量符合规则？"}
+    CHECK -->|"是"| SUCCESS["返回草稿结果<br/>沉淀候选模块工具"]
+    CHECK -->|"否"| COMPENSATE["原子工具：撤销本任务草稿"]
+    COMPENSATE --> COMPRESULT{"补偿是否完成？"}
+    COMPRESULT -->|"是"| RESTORED["已补偿"]
+    COMPRESULT -->|"否"| MANUAL["保留未完成动作<br/>待人工处理"]
+    classDef ok fill:#e8f6ee,stroke:#61a97a,color:#244c34
+    classDef warn fill:#fff3d9,stroke:#d7a94b,color:#624716
+    class SUCCESS,RESTORED ok
+    class COMPENSATE,COMPRESULT,MANUAL warn
 ```
 
 本样例由固定领域演示模板产生上述计划，用于展示框架机制。通用的按需自动组合需要接入具有相应能力的模型与业务扩展。
