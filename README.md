@@ -15,6 +15,11 @@ Software Development Harness 是**随工程一起交付、约束后续迭代的�
 - **新项目**：用户需求 → 业务树、关系图与原子能力规划 → 人工确认 → 新工程 + 独立底座 + 迭代约束。
 - **已有项目改造**：只读分析旧代码 → 在旧项目同级目录生成新业务树、关系图和能力规划 → 人工确认 → 结合规划与旧代码上下文，在另一个同级目录生成新代码和底座。原工程不改写、不覆盖，也不会执行旧工程脚本。
 
+![新项目与旧项目工程化路径](docs/images/project-lifecycle.png)
+
+<details>
+<summary>查看可编辑图源（Mermaid）</summary>
+
 ```mermaid
 flowchart TD
     NEW["新项目需求"] --> PLAN["梳理业务树、关系图与原子能力"]
@@ -36,6 +41,8 @@ flowchart TD
     class REVIEW,EDIT human
     class GEN,APP,BASE,ITERATE result
 ```
+
+</details>
 
 图中展示两种模式的工程生成路径。未实现能力生成接口并标注状态；模型生成的业务代码仍需审查与测试，不会直接执行。
 
@@ -65,6 +72,11 @@ flowchart TD
 | 输出模块：工具执行 | 用独立工具树管理原子工具及已沉淀的模块工具，通过稳定 ID 关联业务模块，支持按需求发现、组合、测试、执行与验证 |
 | 模块工厂：结构管理 | 新增、移动、修改、删除、查询业务/工具模块，建立和解除关系，统一检查结构、引用及版本 |
 
+![需求理解、能力组合与执行沉淀流程](docs/images/development-cycle.png)
+
+<details>
+<summary>查看可编辑图源（Mermaid）</summary>
+
 ```mermaid
 flowchart TB
     REQUEST["用户需求"] --> INPUT["输入：理解业务逻辑<br/>按需读取模块与关系"]
@@ -88,7 +100,14 @@ flowchart TB
     class JUDGE,TEST,FINAL human
 ```
 
+</details>
+
 业务树表达归属，工具树独立组织能力，跨模块关系和稳定 ID 映射把它们连接起来：
+
+![业务树、工具树与模块能力映射](docs/images/module-capability-map.png)
+
+<details>
+<summary>查看可编辑图源（Mermaid）</summary>
 
 ```mermaid
 flowchart TB
@@ -119,6 +138,8 @@ flowchart TB
     A4 -. "失败时补偿" .-> COMBINED
     COMBINED -. "关联回业务模块" .-> B1
 ```
+
+</details>
 
 图中实线树边表达各自目录的归属，虚线标注跨模块依赖、业务映射与沉淀联系；两棵树不要求同构。组合工具保留原子能力和业务约束，后续可以按新需求重新组合。
 
@@ -344,6 +365,11 @@ tests/                自动化测试
 
 首次运行没有已沉淀的高层催款工具，系统查找相应原子能力，形成以下组合，并在控制台展示发现过程和数据依赖：
 
+![催款草稿样例与失败补偿路径](docs/images/collection-example.png)
+
+<details>
+<summary>查看可编辑图源（Mermaid）</summary>
+
 ```mermaid
 flowchart TD
     START["已确认的日期与客户范围"] --> ELIGIBILITY["原子工具：判断催款资格"]
@@ -362,6 +388,8 @@ flowchart TD
     class SUCCESS,RESTORED ok
     class COMPENSATE,COMPRESULT,MANUAL warn
 ```
+
+</details>
 
 本样例由固定领域演示模板产生上述计划，用于展示框架机制。通用的按需自动组合需要接入具有相应能力的模型与业务扩展。
 
